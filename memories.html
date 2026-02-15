@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Our Memories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>It’s always been you.</h1>
+
+<img src="photos/foto1.jpg" width="300" style="margin-top:20px; border-radius:15px;">
+
+<p style="margin-top:15px;">
+The day I realized I don’t want to lose you.
+</p>
+
+<br>
+
+<button onclick="showMessage()">Click if you promise to stay</button>
+
+<p id="hiddenMessage" style="display:none; margin-top:20px;">
+No matter how many times we misunderstand each other,
+I still choose you. Always.
+</p>
+
+<br><br>
+
+<button onclick="randomMessage()">When you miss me, click this</button>
+
+<p id="loveMessage" style="margin-top:20px;"></p>
+
+<br><br>
+
+<button onclick="window.location.href='final.html'">
+Go to the last page
+</button>
+
+<!-- SECRET AREA (POJOK KANAN BAWAH) -->
+<div id="secretArea"></div>
+
+<p id="secretMessage" style="display:none; position:fixed; bottom:20px; right:20px; background:white; color:black; padding:15px; border-radius:10px;">
+You found the secret. <br>
+I love you more than you know.
+</p>
+
+<script>
+function showMessage() {
+  document.getElementById("hiddenMessage").style.display = "block";
+}
+
+function randomMessage() {
+  var messages = [
+    "I’m always choosing you.",
+    "You’re my favorite place to come home to.",
+    "Even on hard days, I still want it to be you.",
+    "I’m proud of you, always.",
+    "You’re more important than you think."
+  ];
+
+  var random = Math.floor(Math.random() * messages.length);
+  document.getElementById("loveMessage").innerHTML = messages[random];
+}
+
+document.getElementById("secretArea").addEventListener("click", function() {
+  document.getElementById("secretMessage").style.display = "block";
+});
+</script>
+
+</body>
+</html>
